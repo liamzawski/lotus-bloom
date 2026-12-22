@@ -29,6 +29,7 @@ Controls: SPACE = restart   D = let a drop fall   F = fullscreen on/off
           ESC / Q = quit
 """
 
+import asyncio
 import math
 import os
 import random
@@ -1666,7 +1667,7 @@ class App:
             pygame.transform.scale(self.view, self.out_size, self.screen)
         self.render_hint()
 
-    def run(self):
+    async def run(self):
         running = True
         last = time.perf_counter()
         while running:
@@ -1709,6 +1710,7 @@ class App:
             self.frame(time.perf_counter() - self.start, dt)
             pygame.display.flip()
             self.check_speed(time.perf_counter() - now, dt)
+            await asyncio.sleep(0)
         pygame.quit()
 
     def check_speed(self, work, dt):
@@ -1745,4 +1747,4 @@ def parse_size(argv):
 
 
 if __name__ == "__main__":
-    App(parse_size(sys.argv[1:])).run()
+    asyncio.run(App(parse_size(sys.argv[1:])).run())
